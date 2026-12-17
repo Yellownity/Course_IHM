@@ -5,7 +5,7 @@ LiquidCrystal lcd(7, 8, 9, 10, 11, 12);  //Pins où on va connecter l'écran (RS
 const int pinIR = 2;
 
 // Convertit un code IR en chiffre (-1 si le code est inconnu)
-String codeVersChiffre(uint32_t code) {
+char* codeVersChiffre(uint32_t code) {
   switch (code) {
     case 0xF30CFF00UL: return "1";  
     case 0xE718FF00UL: return "2"; 
@@ -31,7 +31,7 @@ void loop() {
     // Ignore les répétitions envoyées quand on reste appuyé
     if (!(IrReceiver.decodedIRData.flags & IRDATA_FLAGS_IS_REPEAT)) {
       uint32_t code = IrReceiver.decodedIRData.decodedRawData;
-      String chiffre = codeVersChiffre(code);
+      char* chiffre = codeVersChiffre(code);
 
       Serial.print("Code : 0x");
       Serial.print(code, HEX);
@@ -52,4 +52,3 @@ void loop() {
 }
 
 
-}
